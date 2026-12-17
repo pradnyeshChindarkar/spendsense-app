@@ -51,4 +51,10 @@ public class UserProfileController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message",e.getMessage()));
         }
     }
+
+    @GetMapping("/profile")
+    public ResponseEntity<UserProfileDTO> getProfile(){
+        UserProfileDTO profile = userProfileService.getPublicProfile(null);
+        return ResponseEntity.ok(profile);
+    }
 }
