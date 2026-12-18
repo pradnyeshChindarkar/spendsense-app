@@ -158,3 +158,31 @@ Configure your SMTP credentials before using these features.
 The backend exposes REST APIs consumed by the SpendSense React frontend.
 
 The frontend communicates with the backend using Axios for authentication, transaction management, filtering, and financial analytics.
+
+## 📸 Screenshots
+<table>
+  <tr>
+    <td><img src="screenshots/dashboard.png" width="100%"></td>
+    <td><img src="screenshots/login.png" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center">Dashboard</td>
+    <td align="center">Login Page</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/income.png" width="100%"></td>
+    <td><img src="screenshots/expense.png" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center">Income Management</td>
+    <td align="center">Expense Management</td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/filters.png" width="100%"></td>
+    <td><img src="screenshots/excelDownload.png" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center">Filters</td>
+    <td align="center">Downloading income/expense in .xlsx format</td>
+  </tr>
+</table>
