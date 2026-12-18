@@ -29,7 +29,7 @@ public class FilterController {
     public ResponseEntity<?> filterTransactions(@RequestBody FilterDTO filterDTO) {
         LocalDate startDate = filterDTO.getStartDate() != null ? filterDTO.getStartDate() : LocalDate.MIN;
         LocalDate endDate = filterDTO.getEndDate() != null ? filterDTO.getEndDate() : LocalDate.now();
-        String keyword = filterDTO.getKeyword() != null ? filterDTO.getKeyword() : "";
+        String keyword = filterDTO.getKeyword().trim() != null ? filterDTO.getKeyword() : "";
         String sortField = filterDTO.getSortField() != null ? filterDTO.getSortField() : "";
         Sort.Direction order = "desc".equalsIgnoreCase(filterDTO.getSortOrder()) ? Sort.Direction.DESC : Sort.Direction.ASC;
         Sort sort = Sort.by(order,sortField);
@@ -37,7 +37,7 @@ public class FilterController {
             List<IncomeDTO> listIncomes = incomeService.filterIncome(startDate, endDate, keyword, sort);
             return ResponseEntity.ok(listIncomes);
         }else if("expense".equalsIgnoreCase(filterDTO.getType())){
-            List<ExpenseDTO> listExpenses = expenseService.filterExpense(startDate, endDate, sortField, sort);
+            List<ExpenseDTO> listExpenses = expenseService.filterExpense(startDate, endDate, keyword, sort);
             return ResponseEntity.ok(listExpenses);
         }else{
             return ResponseEntity.badRequest().body("Invalid type. Must be 'income' or 'expense'.");
