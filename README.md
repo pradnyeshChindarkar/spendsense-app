@@ -159,6 +159,8 @@ The backend exposes REST APIs consumed by the SpendSense React frontend.
 
 The frontend communicates with the backend using Axios for authentication, transaction management, filtering, and financial analytics.
 
+Frontend repository: [SpendSense Frontend](https://github.com/pradnyeshChindarkar/spendsense-webapp)
+
 ## 📸 Screenshots
 <table>
   <tr>
